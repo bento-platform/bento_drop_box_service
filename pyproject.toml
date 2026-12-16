@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 name = "bento_drop_box_service"
-version = "3.0.1"
+version = "3.0.2"
 description = "Drop box and basic file management service for the Bento platform."
 authors = [
     "David Lougheed <david.lougheed@mail.mcgill.ca>", 
@@ -22,25 +22,25 @@ classifiers = [
 
 [tool.poetry.dependencies]
 python = "^3.12.0"
-bento-lib = {extras = ["fastapi"], version = "^18.2.0"}
+bento-lib = {extras = ["fastapi"], version = "^18.5.0"}
 aiofiles = "^25.1.0"
-fastapi = {extras = ["all"], version = "^0.163.1"}
-werkzeug = "^3.1.5"
+fastapi = {extras = ["all"], version = "^0.168.1"}
+werkzeug = "^3.1.9"
 python-multipart = "^0.0.34"
-pydantic-settings = "^2.11.0"
-aiobotocore = "^3.9.2"
-orjson = "^3.11.7"
+pydantic-settings = "^2.16.4"
+aiobotocore = "^3.10.0"
+orjson = "^3.13.0"
 
 [tool.poetry.group.dev.dependencies]
-tox = "^4.31.0"
-coverage = "^7.13.3"
-pytest = "^9.0.2"
-pytest-cov = "^7.0.0"
-pytest-asyncio = "^1.2.0"
-debugpy = "^1.8.20"
-httpx2 = "^2.3.0"
-ruff = "^0.17.2"
-moto = {version = "^5.2.4", extras = ["s3", "server"]}
+tox = "^4.69.1"
+coverage = "^7.18.0"
+pytest = "^9.2.0"
+pytest-cov = "^7.1.0"
+pytest-asyncio = "^1.5.0"
+debugpy = "^1.8.22"
+httpx2 = "^2.18.1"
+ruff = "^0.17.7"
+moto = {version = "^5.2.7", extras = ["s3", "server"]}
 
 [tool.ruff]
 line-length = 120
