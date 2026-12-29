@@ -1,5 +1,9 @@
+from pathlib import Path
+
+import pytest
 from fastapi.testclient import TestClient
 
+from bento_drop_box_service.config import Config, get_config
 from bento_drop_box_service.models import DropBoxEntry
 
 
@@ -87,6 +91,25 @@ def test_tree_subpath_local(client_local: TestClient):
 
     res = client_local.get("/tree/some_dir?include=txt&ignore=json")
     assert res.status_code == 400
+
+
+@pytest.mark.parametrize("path", ["notes.txt", "first/second/third/notes.txt"])
+def test_object_upload_local(client_local: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, path: str):
+    from bento_drop_box_service.app import application
+
+    config = Config(service_data=str(tmp_path))
+    monkeypatch.setitem(application.dependency_overrides, get_config, lambda: config)
+    content = b"local upload\n"
+    destination = tmp_path / path
+    assert not destination.exists()
+    if destination.parent != tmp_path:
+        assert not destination.parent.exists()
+
+    response = client_local.put(f"/objects/{path}", content=content)
+
+    assert response.status_code == 204
+    assert destination.read_bytes() == content
+    assert client_local.get(f"/objects/{path}").content == content
 
 
 def test_object_download_local(client_local: TestClient):
